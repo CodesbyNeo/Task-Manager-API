@@ -1,10 +1,10 @@
-# 📝 Task Manager API
+# Task Manager API
 
 A production-style **REST API** built with **FastAPI**, **PostgreSQL**, and **Docker**. Features JWT authentication, full CRUD operations, query filtering, and an automated CI pipeline via GitHub Actions.
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 | Layer        | Technology              |
 |-------------|--------------------------|
@@ -18,48 +18,63 @@ A production-style **REST API** built with **FastAPI**, **PostgreSQL**, and **Do
 
 ---
 
-## 📦 Features
+## Features
 
-- ✅ User registration & login with hashed passwords (bcrypt)
-- ✅ JWT Bearer token authentication
-- ✅ Full CRUD for tasks (Create, Read, Update, Delete)
-- ✅ Filter tasks by `completed` status or `priority`
-- ✅ Users can only access their own tasks
-- ✅ Auto-generated Swagger UI at `/docs`
-- ✅ Dockerized for easy local setup
-- ✅ CI pipeline runs tests on every push
+- User registration & login with hashed passwords (bcrypt)
+- JWT Bearer token authentication
+- Full CRUD for tasks (Create, Read, Update, Delete)
+- Filter tasks by `completed` status or `priority`
+- Users can only access their own tasks
+- Auto-generated Swagger UI at `/docs`
+- Dockerized for easy local setup
+- CI pipeline runs tests on every push
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
-### With Docker (recommended)
+### 1. Configure your environment
+
+Copy the example environment file and fill in your own values:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/task-manager-api.git
-cd task-manager-api
-docker-compose up --build
+cp .env.example .env
 ```
 
-API will be live at: `http://localhost:8000`
-Swagger docs at: `http://localhost:8000/docs`
+On Windows PowerShell: `Copy-Item .env.example .env`
 
-### Without Docker
+Generate a secret key and paste it into `.env` as `SECRET_KEY`:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Set `POSTGRES_PASSWORD` in `.env`, and use the same password inside `DATABASE_URL`. The `.env` file is git-ignored and must never be committed.
+
+### 2. With Docker (recommended)
+
+```bash
+git clone https://github.com/CodesbyNeo/Task-Manager-API.git
+cd Task-Manager-API
+docker compose up --build
+```
+
+API will be live at `http://localhost:8000`
+Swagger docs at `http://localhost:8000/docs`
+
+### 3. Without Docker
+
+Requires a local PostgreSQL server. Set the host in `DATABASE_URL` to `localhost` instead of `db`.
 
 ```bash
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Set up your .env file
-cp .env.example .env  # Update DATABASE_URL to point to your local PostgreSQL
-
 uvicorn app.main:app --reload
 ```
-
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Auth
 | Method | Endpoint         | Description         |
@@ -82,7 +97,7 @@ uvicorn app.main:app --reload
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 ```bash
 pytest tests/ -v
@@ -90,17 +105,17 @@ pytest tests/ -v
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 | Variable                     | Default                          | Description                |
 |-----------------------------|----------------------------------|----------------------------|
-| `DATABASE_URL`              | postgresql://...                 | PostgreSQL connection URL  |
-| `SECRET_KEY`                | your-super-secret-key            | JWT signing secret         |
+| `DATABASE_URL`              | required                 | PostgreSQL connection URL  |
+| `SECRET_KEY`                | required, no default            | JWT signing secret         |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | 30                             | Token expiry in minutes    |
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 task-manager-api/
@@ -125,6 +140,6 @@ task-manager-api/
 
 ---
 
-## 📄 License
+## License
 
 MIT

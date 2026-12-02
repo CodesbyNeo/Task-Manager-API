@@ -2,8 +2,8 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql://postgres:password@db:5432/taskmanager"
-    secret_key: str = "your-super-secret-key-change-in-production"
+    database_url: str
+    secret_key: str
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
